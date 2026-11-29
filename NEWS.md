@@ -1,3 +1,10 @@
+# peskas.kenya.data.pipeline 5.9.4
+
+## KEFS fork lengths and sample weights
+
+* **CHANGED** KEFS fork lengths are restated as total length with FishBase release 25.04, the same release the species traits they are compared with now use, instead of whichever release was newest.
+* **FIXED** A KEFS survey whose species weights add up exactly to its recorded sample weight keeps that sample weight. A rounding slip in the sum could replace it with the whole-catch weight, depending on the order the species were read in (3 surveys on the data of 29 November 2026).
+
 # peskas.kenya.data.pipeline 5.9.3
 
 ## KEFS landing times typed on a 12-hour clock

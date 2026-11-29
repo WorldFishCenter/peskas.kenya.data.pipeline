@@ -490,7 +490,9 @@ preprocess_kefs_surveys_v2 <- function(log_threshold = logger::DEBUG) {
     ) |>
     # Species weighed on the whole catch: the whole catch is the sample.
     dplyr::mutate(
-      species_kg = sum(.data$sample_weight, na.rm = TRUE),
+      # Rounded so float noise (2.2 + 3.6 + 4.3 = 10.100000000000001) cannot
+      # flip the comparison with the recorded sample weight.
+      species_kg = round(sum(.data$sample_weight, na.rm = TRUE), 6),
       total_sample_weight = dplyr::if_else(
         (abs(.data$species_kg - .data$total_catch_weight) <=
           0.05 * .data$total_catch_weight &

@@ -222,7 +222,7 @@ default:
       # fork lengths as total length. Keep it equal to coasts'
       # metadata.fishbase.db_version: enrich_taxa() restates the lengths at
       # maturity these fish are compared with using that release.
-      db_version: "latest"
+      db_version: "25.04"
       # Hub table of FishBase traits (enrich_taxa() in coasts) that
       # coasts::summarize_data() turns into the dashboard's taxa traits, and
       # whose species lengths bound KEFS alerts 5.3 and 5.4.
